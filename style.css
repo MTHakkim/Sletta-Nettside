@@ -174,15 +174,13 @@ h2 {
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  line-height: 1;
   padding: 0 24px;
 }
-.logo-main {
-  font-family: var(--serif);
-  font-size: 3.1rem;
-  letter-spacing: 0.01em;
-  -webkit-text-stroke: 1.1px currentColor; /* gir logoen mer tyngde */
+
+.logo img {
+  width: 100px;
 }
+
 .logo-sub {
   font-family: var(--sans);
   font-weight: 500;
