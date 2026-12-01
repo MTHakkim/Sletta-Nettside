@@ -40,7 +40,7 @@
 
   /* ---------- Marker aktiv seksjon i menyen ---------- */
   var navLinks = document.querySelectorAll(".nav-left a[data-nav]");
-  var sections = ["hjem", "om-oss", "apningstider"]
+  var sections = ["hjem", "om-oss", "apningstider", "catering"]
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
 
