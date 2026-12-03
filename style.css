@@ -247,6 +247,40 @@ h2 {
   padding: 14px;
 }
 
+/* ---------- Popup med pizzameny ---------- */
+.pizza-menu-dialog {
+  width: min(1000px, calc(100% - 32px));
+  max-width: none;
+  max-height: min(88vh, 900px);
+  padding: clamp(22px, 4vw, 42px);
+  border: 0;
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--paper-warm);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .28);
+}
+.pizza-menu-dialog::backdrop { background: rgba(20, 18, 15, .68); }
+.pizza-menu-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 26px; }
+.pizza-menu-header .eyebrow { margin-bottom: 6px; }
+.pizza-menu-header h2 { font-size: clamp(2.2rem, 5vw, 3rem); }
+.pizza-menu-close { border: 0; background: transparent; color: var(--ink); font-size: 2.5rem; line-height: 1; cursor: pointer; }
+.pizza-menu-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px; overflow-y: auto; }
+.pizza-card { margin: 0; background: #fff; }
+.pizza-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.pizza-card img.pizza-card-lowres { width: 128px; height: 128px; aspect-ratio: 1; object-fit: contain; margin: 22px auto; }
+.pizza-card figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 7px; padding: 14px 16px 18px; }
+.pizza-name { font-family: var(--serif); font-size: 1.35rem; line-height: 1.15; }
+.pizza-price { font-family: var(--sans); font-size: .95rem; font-weight: 500; color: var(--body); }
+.pizza-description { font-family: var(--sans); font-size: .88rem; line-height: 1.5; color: var(--body); }
+@media (max-width: 620px) {
+  .pizza-menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .pizza-menu-dialog { padding: 20px 16px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pizza-menu-dialog[open] { animation: menu-pop .18s ease-out; }
+  @keyframes menu-pop { from { opacity: 0; transform: translateY(8px) scale(.99); } to { opacity: 1; transform: translateY(0) scale(1); } }
+}
+
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
