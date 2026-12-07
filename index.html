@@ -30,7 +30,7 @@
     <div class="nav-right">
       <a class="nav-menu" href="#kontakt" data-nav="contact">Kontakt oss</a>
       <a class="btn-order" href="https://www.foodora.no/restaurant/gsvm/sletta-ekeberg?srsltid=AYCX9vIf9pkoQPs81No97NorHz9kZt5NTQNoW3vXnlJc1TDnqjhkQqSv" target="_blank" rel="noopener">Bestill</a>
-      <a class="nav-menu" href="" target="_blank" rel="noopener">Meny</a>
+      <a class="nav-menu menu-open" href="#pizza-meny" aria-haspopup="dialog" aria-controls="pizza-menu-dialog">Meny</a>
     </div>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Åpne meny">
@@ -44,9 +44,36 @@
     <a href="#apningstider">Åpningstider</a>
     <a href="#catering">Catering</a>
     <a href="#kontakt">Kontakt oss</a>
-    <a href="https://example.com/meny" target="_blank" rel="noopener">Meny</a>
+    <a class="menu-open" href="#pizza-meny" aria-haspopup="dialog" aria-controls="pizza-menu-dialog">Meny</a>
     <a class="mobile-order" href="https://example.com/bestill" target="_blank" rel="noopener">Bestill</a>
   </div>
+
+  <dialog class="pizza-menu-dialog" id="pizza-menu-dialog" aria-labelledby="pizza-menu-title">
+    <div class="pizza-menu-header">
+      <div>
+        <p class="eyebrow dark">Sletta Ekeberg</p>
+        <h2 id="pizza-menu-title">Vår pizzameny</h2>
+      </div>
+      <button class="pizza-menu-close" type="button" aria-label="Lukk pizzamenyen">&times;</button>
+    </div>
+    <div class="pizza-menu-grid">
+      <figure class="pizza-card"><img class="pizza-card-lowres" src="Pizza-images/Barnas.webp" alt="Barnas Margherita" loading="lazy"><figcaption><span class="pizza-name">Barnas Margherita</span><span class="pizza-price">Fra 165 kr</span><span class="pizza-description">Tomatsaus, mozzarella og basilikum.</span></figcaption></figure>
+      <figure class="pizza-card"><img class="pizza-card-lowres" src="Pizza-images/Barnas.webp" alt="Barnas ost og skinke-pizza" loading="lazy"><figcaption><span class="pizza-name">Barnas Ost &amp; Skinke Pizza</span><span class="pizza-price">Fra 165 kr</span><span class="pizza-description">Tomatsaus, mozzarella og skinke.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Hedvigs.jpg" alt="Hedvigs Margherita" loading="lazy"><figcaption><span class="pizza-name">Hedvigs Margherita</span><span class="pizza-price">Fra 215 kr</span><span class="pizza-description">Tomatsaus, mozzarella og basilikum.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Frokost.jpg" alt="Slettas Frokostpizza" loading="lazy"><figcaption><span class="pizza-name">Slettas Frokostpizza</span><span class="pizza-price">Fra 225 kr</span><span class="pizza-description">Tomatsaus, mozzarella, egg, bacon og vårløk.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Capricciosa.webp" alt="Adeles Capricciosa" loading="lazy"><figcaption><span class="pizza-name">Adeles Capricciosa</span><span class="pizza-price">Fra 235 kr</span><span class="pizza-description">Tomatsaus, mozzarella, skinke og champignon.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/FireOster.jpg" alt="Siljas Fire Oster" loading="lazy"><figcaption><span class="pizza-name">Siljas Fire Oster</span><span class="pizza-price">Fra 245 kr</span><span class="pizza-description">Crème fraîche, mozzarella, gorgonzola, parmesan og Østavind.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Grønnsaker.webp" alt="Birgits Grillede Grønnsaker" loading="lazy"><figcaption><span class="pizza-name">Birgits Grillede Grønnsaker</span><span class="pizza-price">Fra 245 kr</span><span class="pizza-description">Tomatsaus, mozzarella, grillede grønnsaker, basilikum, pesto og ruccola.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Pepperoni.webp" alt="Bos Pepperoni" loading="lazy"><figcaption><span class="pizza-name">Bos Pepperoni</span><span class="pizza-price">Fra 245 kr</span><span class="pizza-description">Tomatsaus, mozzarella og pepperoni.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Kjøttboller.webp" alt="Martins Spicy Kjøttboller" loading="lazy"><figcaption><span class="pizza-name">Martins Spicy Kjøttboller</span><span class="pizza-price">Fra 245 kr</span><span class="pizza-description">Tomatsaus, mozzarella, spicy kjøttboller og chili.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Calzone.jpg" alt="Calzone" loading="lazy"><figcaption><span class="pizza-name">Calzone</span><span class="pizza-price">Fra 245 kr</span><span class="pizza-description">Tomatsaus, mozzarella, skinke og champignon.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Salsiccia.webp" alt="Linns Salsiccia" loading="lazy"><figcaption><span class="pizza-name">Linns Salsiccia</span><span class="pizza-price">Fra 255 kr</span><span class="pizza-description">Tomatsaus, mozzarella, salsiccia, rødløk, grillet paprika og sorte oliven.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Victorinos.webp" alt="Victorinos N’duje" loading="lazy"><figcaption><span class="pizza-name">Victorinos N’duje</span><span class="pizza-price">Fra 255 kr</span><span class="pizza-description">Tomatsaus, mozzarella, n’duje, rødløk, broccolini og crème fraîche.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Maja.jpg" alt="Pizza Maja" loading="lazy"><figcaption><span class="pizza-name">Pizza Maja</span><span class="pizza-price">Fra 255 kr</span><span class="pizza-description">Crème fraîche, mozzarella, bacon, gorgonzola, grønnkål og trøffelolje.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Biff.webp" alt="Edvardas Biffpizza" loading="lazy"><figcaption><span class="pizza-name">Edvardas Biffpizza</span><span class="pizza-price">Fra 255 kr</span><span class="pizza-description">Crème fraîche, mozzarella, biff, karamellisert rødløk og jalapeño.</span></figcaption></figure>
+      <figure class="pizza-card"><img src="Pizza-images/Parma.jpg" alt="Harlekins Parmaskinke" loading="lazy"><figcaption><span class="pizza-name">Harlekins Parmaskinke</span><span class="pizza-price">Fra 265 kr</span><span class="pizza-description">Tomatsaus, mozzarella, parmaskinke, ruccola, parmesan og tomatbruschetta.</span></figcaption></figure>
+    </div>
+  </dialog>
 
   <main>
 
@@ -66,7 +93,7 @@
     <section class="about" id="om-oss">
       <div class="about-grid">
         <figure class="about-photo">
-          <img src="images/bilde.jpg" alt="Spisesalen hos Sletta Ekeberg med sofa, stoler og pendellamper" width="528" height="640" loading="lazy">
+          <img src="images/om-oss.jpg" alt="Spisesalen hos Sletta Ekeberg med bord og sitteplasser" width="3024" height="4032" loading="lazy">
         </figure>
 
         <div class="about-text">
@@ -91,7 +118,7 @@
 
         <ul class="hours-list" id="hours-list">
           <li data-day="1"><span>Mandag</span><span>STENGT</span></li>
-          <li data-day="2"><span>Tirsdag</span><span>STENGT</span></li>
+          <li data-day="2"><span>Tirsdag</span><span>11:00 - 18:00</span></li>
           <li data-day="3"><span>Onsdag</span><span>11:00 – 18:00</span></li>
           <li data-day="4"><span>Torsdag</span><span>11:00 – 20:00</span></li>
           <li data-day="5"><span>Fredag</span><span>11:00 – 20:00</span></li>

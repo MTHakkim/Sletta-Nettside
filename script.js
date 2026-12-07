@@ -5,6 +5,25 @@
 (function () {
   "use strict";
 
+  /* ---------- Pizzameny-popup ---------- */
+  var pizzaDialog = document.getElementById("pizza-menu-dialog");
+  var pizzaOpeners = document.querySelectorAll(".menu-open");
+  var pizzaClose = document.querySelector(".pizza-menu-close");
+
+  pizzaOpeners.forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      if (pizzaDialog && !pizzaDialog.open) pizzaDialog.showModal();
+    });
+  });
+
+  if (pizzaDialog && pizzaClose) {
+    pizzaClose.addEventListener("click", function () { pizzaDialog.close(); });
+    pizzaDialog.addEventListener("click", function (event) {
+      if (event.target === pizzaDialog) pizzaDialog.close();
+    });
+  }
+
   /* ---------- Mobilmeny ---------- */
   var toggle = document.querySelector(".menu-toggle");
   var mobileMenu = document.getElementById("mobile-menu");
