@@ -291,7 +291,7 @@ h2 {
   color: #fff;
   background:
     linear-gradient(90deg, rgba(10, 8, 6, 0.72) 0%, rgba(10, 8, 6, 0.38) 55%, rgba(10, 8, 6, 0.2) 100%),
-    url("images/lokale.jpg") center 40% / cover no-repeat;
+    url("images/forside.jpg") center 40% / cover no-repeat;
 }
 
 .hero-inner {
@@ -340,8 +340,9 @@ h2 {
 .about-photo { margin: 0; }
 .about-photo img {
   width: 100%;
-  aspect-ratio: 528 / 640;
-  object-fit: cover;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .about-text { padding-top: 20px; }
@@ -531,7 +532,6 @@ h2 {
   .hours-grid,
   .contact-grid { grid-template-columns: 1fr; }
 
-  .about-photo img { aspect-ratio: 4 / 3.6; }
   .contact-item { margin-left: 0; }
   .map { height: 380px; }
   .hero-text br { display: none; }
