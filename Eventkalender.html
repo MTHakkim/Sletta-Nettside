@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Desemberprogram – Sletta Ekeberg</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Sletta Ekeberg palette, from the project stylesheet */
+        --paper: #ffffff;
+        --warm-paper: #faf7f2;
+        --ink: #1c1b18;
+        --body: #5b5850;
+        --tan: #c4956a;
+        --sand: #ecd0a0;
+        --line: #c9b89a;
+        --muted: #5b5850;
+        --page-pad: clamp(14px, 3vw, 42px);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "Inter", system-ui, sans-serif;
+      }
+      .poster {
+        width: 100vw;
+        height: 100vh;
+        height: 100svh;
+        padding: clamp(18px, 3vh, 34px) var(--page-pad) clamp(14px, 2.4vh, 26px);
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        background: var(--warm-paper);
+      }
+      .poster:before {
+        content: "";
+        position: absolute;
+        inset: clamp(8px, 1.3vw, 18px);
+        border: 1px solid var(--line);
+        pointer-events: none;
+      }
+      .topline {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font:
+          700 clamp(9px, 1vw, 12px)/1.2 Arial,
+          sans-serif;
+      }
+      .spark,
+      .ornament {
+        color: var(--tan);
+      }
+      .spark {
+        font-size: 1.4em;
+      }
+      h1 {
+        flex: 0 0 auto;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: clamp(48px, 11vh, 120px);
+        letter-spacing: -0.04em;
+        line-height: 0.82;
+        margin: clamp(14px, 3vh, 34px) 0 8px;
+        text-align: center;
+        font-weight: 400;
+      }
+      .year {
+        flex: 0 0 auto;
+        text-align: center;
+        color: var(--tan);
+        text-transform: uppercase;
+        letter-spacing: 0.24em;
+        font:
+          600 clamp(10px, 1.4vh, 15px) "Inter",
+          sans-serif;
+        margin: clamp(8px, 1.8vh, 20px) 0 clamp(12px, 2.5vh, 28px);
+      }
+      .intro {
+        flex: 0 0 auto;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        text-align: center;
+        padding: clamp(8px, 1.5vh, 14px) 6px;
+        color: var(--body);
+        font:
+          italic clamp(14px, 2.2vh, 20px) "Instrument Serif",
+          Georgia,
+          serif;
+      }
+      .calendar {
+        flex: 1 1 auto;
+        min-height: 0;
+        margin-top: clamp(12px, 2.5vh, 26px);
+        display: flex;
+        flex-direction: column;
+      }
+      .weekdays,
+      .days {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+      }
+      .weekdays {
+        flex: 0 0 auto;
+      }
+      .weekdays div {
+        text-align: center;
+        font:
+          600 clamp(8px, 1vw, 11px) "Inter",
+          sans-serif;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 0 0 8px;
+        color: var(--muted);
+      }
+      .days {
+        flex: 1 1 auto;
+        min-height: 0;
+        grid-template-rows: repeat(5, minmax(0, 1fr));
+      }
+      .day {
+        min-width: 0;
+        min-height: 0;
+        padding: clamp(5px, 1vh, 11px) clamp(3px, 0.7vw, 10px);
+        border-top: 1px solid var(--line);
+        border-right: 1px solid #c9b89a70;
+        position: relative;
+      }
+      .day:nth-child(7n) {
+        border-right: 0;
+      }
+      .date {
+        font:
+          clamp(9px, 1.2vw, 13px) "Inter",
+          sans-serif;
+        color: var(--muted);
+      }
+      .event {
+        margin-top: clamp(5px, 1vh, 12px);
+        padding: clamp(5px, 1vh, 10px) 4px;
+        text-align: center;
+        color: var(--ink);
+        background: var(--sand);
+        border-top: 2px solid var(--tan);
+      }
+      .event.quiz {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-top: 2px solid var(--ink);
+      }
+      .event b {
+        display: block;
+        font:
+          400 clamp(12px, 1.9vw, 20px)/1.05 "Instrument Serif",
+          Georgia,
+          serif;
+      }
+      .event small {
+        display: block;
+        margin-top: 4px;
+        color: var(--body);
+        font:
+          600 clamp(7px, 0.8vw, 9px) "Inter",
+          sans-serif;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .legend {
+        flex: 0 0 auto;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 8px 28px;
+        margin: clamp(10px, 1.7vh, 18px) 0 0;
+        font:
+          600 clamp(8px, 0.9vw, 10px) "Inter",
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+      }
+      .legend span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        flex: 0 0 auto;
+        background: var(--tan);
+        border-radius: 50%;
+      }
+      .dot.red {
+        background: var(--ink);
+      }
+      .footer {
+        flex: 0 0 auto;
+        margin-top: clamp(12px, 2vh, 22px);
+        padding-top: clamp(8px, 1.3vh, 15px);
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: end;
+      }
+      .footer strong {
+        display: block;
+        font:
+          400 clamp(18px, 2.4vh, 25px) "Instrument Serif",
+          Georgia,
+          serif;
+      }
+      .footer small {
+        font:
+          clamp(8px, 1vh, 11px)/1.5 "Inter",
+          sans-serif;
+        color: var(--muted);
+        letter-spacing: 0.03em;
+      }
+      .ornament {
+        font-size: clamp(17px, 2.7vh, 28px);
+        white-space: nowrap;
+      }
+      @media (max-height: 620px) {
+        h1 {
+          font-size: clamp(42px, 9vh, 66px);
+          margin-top: 10px;
+        }
+        .year {
+          margin: 7px 0 10px;
+        }
+        .intro {
+          padding: 6px;
+        }
+        .calendar {
+          margin-top: 10px;
+        }
+        .legend {
+          margin-top: 7px;
+        }
+        .footer {
+          margin-top: 8px;
+          padding-top: 6px;
+        }
+      }
+      @media print {
+        @page {
+          size: A4 landscape;
+          margin: 0;
+        }
+        html,
+        body {
+          width: 297mm;
+          height: 210mm;
+        }
+        .poster {
+          width: 297mm;
+          height: 210mm;
+          padding: 8mm 11mm 7mm;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="poster">
+      <div class="topline">
+        <span id="eyebrow"></span><span id="month-label"></span>
+      </div>
+      <h1 id="month-title"></h1>
+      <div class="year" id="year-label"></div>
+      <div class="intro" id="intro"></div>
+      <section class="calendar" id="calendar" aria-label="Månedskalender">
+        <div class="weekdays" id="weekdays"></div>
+        <div class="days" id="days"></div>
+      </section>
+      <div class="legend" id="legend"></div>
+      <footer class="footer">
+        <div>
+          <strong id="welcome"></strong><small id="footer-note"></small>
+        </div>
+        <div class="ornament" aria-hidden="true">SLETTA EKEBERG</div>
+      </footer>
+    </main>
+    <script>
+      /*
+  ENKELT Å ENDRE:
+  1) Oppdater teksten i INFO.
+  2) Legg til eller fjern ukentlige arrangementer i EVENTS.
+  Ukedag: 0 = søndag, 1 = mandag ... 6 = lørdag.
+  Legg inn datoer i EXTRA_EVENTS for enkeltarrangementer.
+*/
+      const INFO = {
+        month: 11, // 0 = januar, 11 = desember
+        year: 2026,
+        restaurant: "Sletta Ekeberg",
+        eyebrow: "Et sted å nyte de små øyeblikkene",
+        intro: "Tirsdager med tango · torsdager med Julequiz",
+        welcome: "Velkommen inn!",
+        footer: "Spør oss om tidspunkt og bordbestilling.",
+      };
+      const EVENTS = [
+        // { weekday: 2, title: "Tango", label: "Tirsdag", color: "green" },
+        // { weekday: 4, title: "Julequiz", label: "Torsdag", color: "red" },
+      ];
+
+      // Legg til events på spesifikk dato
+      const EXTRA_EVENTS = [
+        // { date: 12, title: "Konsert", label: "Kl. 20", color: "red" }
+        {date: 1, title: "Tango", label: "Tirsdag", color: "green"},
+        {date: 8, title: "Tango", label: "Tirsdag", color: "green"},
+        {date: 15, title: "Tango", label: "Tirsdag", color: "green"},
+
+        {date: 3, title: "Julquiz", label: "Torsdag", color: "red"},
+        {date: 10, title: "Julequiz", label: "Torsdag", color: "red"},
+        {date: 17, title: "Julequiz", label: "Torsdag", color: "red"}
+      ];
+      const WEEKDAYS = ["Man", "Tir", "Ons", "Tor", "Fre", "Lør", "Søn"];
+      const MONTHS = [
+        "Januar",
+        "Februar",
+        "Mars",
+        "April",
+        "Mai",
+        "Juni",
+        "Juli",
+        "August",
+        "September",
+        "Oktober",
+        "November",
+        "Desember",
+      ];
+
+      const daysInMonth = new Date(INFO.year, INFO.month + 1, 0).getDate();
+      const mondayOffset =
+        (new Date(INFO.year, INFO.month, 1).getDay() + 6) % 7;
+      const weekdayNames = [
+        "Søndag",
+        "Mandag",
+        "Tirsdag",
+        "Onsdag",
+        "Torsdag",
+        "Fredag",
+        "Lørdag",
+      ];
+      document.title = `${MONTHS[INFO.month]}program – ${INFO.restaurant}`;
+      document.getElementById("eyebrow").textContent = INFO.eyebrow;
+      document.getElementById("month-label").textContent =
+        `Hele ${MONTHS[INFO.month].toLowerCase()}`;
+      document.getElementById("month-title").textContent = MONTHS[INFO.month];
+      document.getElementById("year-label").textContent =
+        `${INFO.year} · ${INFO.restaurant}`;
+      document.getElementById("intro").textContent = INFO.intro;
+      document.getElementById("welcome").textContent = INFO.welcome;
+      document.getElementById("footer-note").textContent = INFO.footer;
+      document.getElementById("weekdays").innerHTML = WEEKDAYS.map(
+        (day) => `<div>${day}</div>`,
+      ).join("");
+
+      const cells = [];
+      for (let i = 0; i < mondayOffset; i++)
+        cells.push('<div class="day empty"></div>');
+      for (let date = 1; date <= daysInMonth; date++) {
+        const weekday = new Date(INFO.year, INFO.month, date).getDay();
+        const recurring = EVENTS.filter((event) => event.weekday === weekday);
+        const extras = EXTRA_EVENTS.filter((event) => event.date === date);
+        const items = [...recurring, ...extras];
+        const eventMarkup = items
+          .map(
+            (event) =>
+              `<div class="event ${event.color === "red" ? "quiz" : ""}"><b>${event.title}</b><small>${event.label || weekdayNames[weekday]}</small></div>`,
+          )
+          .join("");
+        cells.push(
+          `<div class="day"><span class="date">${date}</span>${eventMarkup}</div>`,
+        );
+      }
+      while (cells.length % 7) cells.push('<div class="day empty"></div>');
+      document.getElementById("days").innerHTML = cells.join("");
+      document
+        .getElementById("calendar")
+        .setAttribute(
+          "aria-label",
+          `Kalender for ${MONTHS[INFO.month]} ${INFO.year}`,
+        );
+      document.getElementById("legend").innerHTML = EVENTS.map(
+        (event) =>
+          `<span><i class="dot ${event.color === "red" ? "red" : ""}"></i>${event.title} · ${event.label.toLowerCase()}er</span>`,
+      ).join("");
+    </script>
+  </body>
+</html>
